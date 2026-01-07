@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.gymsystem.controllers.SubscriptionController"
+      prefWidth="800" prefHeight="600">
+
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12"/>
+    </padding>
+
+    <Label text="Tableau des Abonnements"
+           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 0 0 12 0;"/>
+
+    <TableView fx:id="subscriptionsTable" prefHeight="500">
+        <columns>
+            <TableColumn fx:id="colSubscriptionId" text="ID Abonnement" prefWidth="100"/>
+            <TableColumn fx:id="colMemberId" text="ID Membre" prefWidth="100"/>
+            <TableColumn fx:id="colStartDate" text="Date Début" prefWidth="120"/>
+            <TableColumn fx:id="colEndDate" text="Date Fin" prefWidth="120"/>
+        </columns>
+    </TableView>
+
+</VBox>

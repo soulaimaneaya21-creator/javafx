@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.Glow?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane stylesheets="@../css/login.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gymsystem.controllers.AccueilController">
+
+    <!-- Background image (faible opacité pour effet) -->
+    <ImageView fx:id="bgImage" fitHeight="460.0" fitWidth="640.0" pickOnBounds="true" preserveRatio="false">
+        <image>
+            <!-- Remplace par ton image (placer dans resources/images/) -->
+            <Image url="@/images/Black and Red Minimalist Modern Registration Gym Website Prototype.png" />
+        </image>
+        <effect>
+            <Glow level="0.0" />
+        </effect>
+    </ImageView>
+
+    <AnchorPane fx:id="glassPane" maxHeight="420" maxWidth="560" prefHeight="420" prefWidth="560" styleClass="glass-panel">
+        <children>
+
+            <VBox spacing="12" AnchorPane.bottomAnchor="18.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="18.0">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <ImageView fx:id="logo" fitHeight="56" fitWidth="56" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                            <Image url="@/images/Capture_d_écran_2025-12-03_112654-removebg-preview.png" />
+                        </image>
+                    </ImageView>
+
+                    <VBox>
+                        <Label styleClass="app-name" text="GymPro" />
+                        <Label styleClass="title" text="Welcome" />
+                        <Label styleClass="subtitle" text="Sign in to your account" />
+                    </VBox>
+                </HBox>
+
+                <Label minHeight="6" />
+                <VBox spacing="10">
+                    <TextField fx:id="emailField" promptText="Email" styleClass="input" />
+                    <PasswordField fx:id="passwordField" promptText="Password" styleClass="input" />
+                </VBox>
+
+                <Button fx:id="idLogin" maxWidth="Infinity" onAction="#handleLogin" styleClass="btn-primary" text="LOG IN" />
+
+                <Label styleClass="forgot" text="Forgot Password?" />
+
+            </VBox>
+            <ImageView fitHeight="56.0" fitWidth="46.0" layoutX="-33.0" layoutY="-13.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@../../../../../../Downloads/Capture_d_écran_2025-12-03_112654-removebg-preview.png" />
+                </image>
+            </ImageView>
+
+        </children>
+    </AnchorPane>
+
+</StackPane>

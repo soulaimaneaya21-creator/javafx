@@ -1,0 +1,82 @@
+/* --- Glass panel --- */
+.glass-panel {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, rgba(20,20,20,0.55), rgba(30,30,30,0.35));
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 20, 0.2, 0, 8);
+    -fx-padding: 18;
+    -fx-border-radius: 14;
+    -fx-border-color: rgba(255,255,255,0.08);
+    -fx-border-width: 1;
+}
+
+/* Logo / app name */
+.app-name {
+    -fx-text-fill: linear-gradient(to bottom, #7ed6ff, white);
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.title {
+    -fx-text-fill: white;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.subtitle {
+    -fx-text-fill: rgba(255,255,255,0.78);
+    -fx-font-size: 12px;
+}
+
+/* Inputs */
+.input {
+    -fx-background-color: rgba(255,255,255,0.06);
+    -fx-prompt-text-fill: rgba(255,255,255,0.6);
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: rgba(255,255,255,0.06);
+    -fx-border-width: 1;
+    -fx-padding: 10 12 10 12;
+    -fx-font-size: 14px;
+    -fx-pref-height: 36px;
+}
+
+/* Primary button */
+.btn-primary {
+    -fx-background-color: linear-gradient(to bottom, #36a3f7, #1e88e5);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+    -fx-pref-height: 40px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 6, 0.2, 0, 2);
+}
+
+/* Hover effet bouton */
+.btn-primary:hover {
+    -fx-cursor: hand;
+    -fx-opacity: 0.95;
+    -fx-translate-y: -1;
+}
+
+/* Forgot link */
+.forgot {
+    -fx-text-fill: #f3b3b3;
+    -fx-underline: true;
+    -fx-font-size: 12px;
+    -fx-padding: 6 0 0 2;
+}
+
+/* Responsive petit ajustement */
+@media screen and (min-width: 1000px) {
+    .glass-panel { -fx-padding: 28; }
+}
+/* --- Error Label --- */
+.error-label {
+    -fx-text-fill: #ff5555;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 0 0 0;
+}

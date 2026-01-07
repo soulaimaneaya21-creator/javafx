@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gymsystem.controllers.PaymentController"
+            prefWidth="900" prefHeight="600">
+
+    <!-- ================= TOP ================= -->
+    <top>
+        <HBox spacing="12">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+
+            <!-- Titre principal -->
+            <Label text="Paiements"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+
+            <!-- Espacement flexible -->
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Barre de recherche avec icône et bouton -->
+            <HBox spacing="8" alignment="CENTER">
+                <Label text="🔍" style="-fx-font-size: 16px;"/>
+                <TextField fx:id="searchField"
+                           promptText="Rechercher par ID ou Nom..."
+                           onKeyReleased="#onSearch"
+                           prefWidth="200"
+                           style="-fx-background-color: white; -fx-border-color: #ccc; -fx-border-radius: 15px; -fx-padding: 5px 10px;"/>
+                <Button text="Rechercher"
+                        onAction="#onSearchButtonClick"
+                        style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 5px 15px; -fx-border-radius: 15px;"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- ================= CENTER ================= -->
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+
+            <!-- Tableau des membres -->
+            <TableView fx:id="membersTable" prefHeight="400">
+                <columns>
+                    <TableColumn fx:id="memberIdColumn" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="memberNameColumn" text="Nom" prefWidth="150"/>
+                    <TableColumn fx:id="memberPhoneColumn" text="Téléphone" prefWidth="120"/>
+                    <TableColumn fx:id="memberAddressColumn" text="Adresse" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- ================= RIGHT ================= -->
+    <right>
+        <VBox spacing="12"
+              style="-fx-background-color: #f4f6f8; -fx-padding: 12px;">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+
+            <Label text="Détails du Paiement"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="10">
+                <Label text="Client ID:"/>
+                <TextField fx:id="clientIdTextField" editable="false" prefWidth="120"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Label text="Durée:"/>
+                <ComboBox fx:id="durationComboBox" prefWidth="120"/>
+                <Label text="mois"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Label text="Montant Total:"/>
+                <Label fx:id="totalAmountLabel"
+                       text="0.00 DH"
+                       style="-fx-font-weight: bold;"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <Label text="Date d'Expiration:"/>
+                <Label fx:id="dueDateLabel" text="N/A"/>
+            </HBox>
+
+            <Button text="Valider Paiement"
+                    onAction="#handleValidatePayment"
+                    style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 8px 16px; -fx-border-radius: 5px;"/>
+        </VBox>
+    </right>
+
+</BorderPane>
